@@ -216,7 +216,7 @@ const crosshairElement = document.getElementById('crosshair');
 // --- POOLS SETUP ---
 const sphereGeometry = new THREE.SphereGeometry(BULLET_RADIUS, 16, 16);
 const bossSphereGeometry = new THREE.SphereGeometry(BULLET_RADIUS * 1.3, 16, 16);
-const bulletMaterial = new THREE.MeshStandardMaterial({ color: 0x55ccff, emissive: 0x55ccff, emissiveIntensity: 3 });
+const bulletMaterial = new THREE.MeshStandardMaterial({ color: 0xff0000, emissive: 0xff0000, emissiveIntensity: 3 });
 const bossBulletMaterial = new THREE.MeshStandardMaterial({ color: 0xffaa00, emissive: 0xffaa00, emissiveIntensity: 3 });
 
 const bulletPool = [];
@@ -583,7 +583,8 @@ function getSideVector() {
 }
 
 function controls(deltaTime) {
-    const speedDelta = deltaTime * (playerOnFloor ? MOVE_SPEED * 3 : MOVE_SPEED);
+    const sprintMultiplier = (keyStates['ShiftLeft'] || keyStates['ShiftRight']) ? 2 : 1;
+    const speedDelta = deltaTime * (playerOnFloor ? MOVE_SPEED * 3 : MOVE_SPEED) * sprintMultiplier;
 
     if (keyStates['KeyW']) playerVelocity.add(getForwardVector().multiplyScalar(speedDelta));
     if (keyStates['KeyS']) playerVelocity.add(getForwardVector().multiplyScalar(-speedDelta));
