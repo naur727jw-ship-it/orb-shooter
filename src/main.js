@@ -216,7 +216,7 @@ const crosshairElement = document.getElementById('crosshair');
 // --- POOLS SETUP ---
 const sphereGeometry = new THREE.SphereGeometry(BULLET_RADIUS, 16, 16);
 const bossSphereGeometry = new THREE.SphereGeometry(BULLET_RADIUS * 1.3, 16, 16);
-const bulletMaterial = new THREE.MeshStandardMaterial({ color: 0xff0000, emissive: 0xff0000, emissiveIntensity: 3 });
+const bulletMaterial = new THREE.MeshStandardMaterial({ color: 0x00aaff, emissive: 0x00aaff, emissiveIntensity: 3 });
 const bossBulletMaterial = new THREE.MeshStandardMaterial({ color: 0xffaa00, emissive: 0xffaa00, emissiveIntensity: 3 });
 
 const bulletPool = [];
